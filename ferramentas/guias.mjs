@@ -298,7 +298,7 @@ ${newsletter(T)}${G.secoes.map(([t, c]) => `
 <footer class="foot">
   <div class="foot-in">
     <p>${T.rodape(T.siteOficial)}</p>
-    <p><a href="${T.inicio}">${T.verTudo}</a></p>
+    <p><a href="${T.inicio}">${T.verTudo}</a> · <a href="/impressum/">Impressum</a></p>
   </div>
 </footer>
 

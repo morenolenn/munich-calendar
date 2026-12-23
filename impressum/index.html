@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum | Munich Calendar</title>
+<meta name="description" content="Impressum von Munich Calendar: Anbieter und Kontakt.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://munichcalendar.com/impressum/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#a5d86a">
+<style>
+:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}
+.contato{display:grid;gap:4px;max-width:520px}
+.contato label{font-weight:600;font-size:.95rem;margin-top:8px}
+.contato input:not(.hp),.contato textarea{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--muted);border-radius:14px;background:#fff;color:var(--ink);font:400 1rem var(--font-body)}
+.contato .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contato .btn{justify-self:start;margin-top:12px}
+.contato .btn[disabled]{opacity:.6;cursor:progress}
+</style>
+<link rel="stylesheet" href="/evento/estilo.css">
+</head>
+<body>
+
+<div class="top">
+  <a class="logo" href="/de/" aria-label="Munich Calendar, Startseite">
+    <svg viewBox="12 -1 88 88" aria-hidden="true"><rect x="10.6163" y="13.3935" width="79.6215" height="73" rx="22" transform="rotate(-9.68402 10.6163 13.3935)" fill="#a6d86a"/><circle cx="70.1856" cy="27.0938" r="15.5" fill="#f7d84a"/></svg>
+    Munich Calendar
+  </a>
+  <a class="voltar" href="/de/">← Alle Termine</a>
+</div>
+
+<main class="wrap">
+  <h1>Impressum</h1>
+  <p>Angaben gemäß § 5 DDG für die Website, die App und den Newsletter von Munich Calendar.</p>
+
+  <h2>Anbieter</h2>
+  <p>Moreno Lennertz<br>
+  Lerchenfeldstraße 22<br>
+  80538 München<br>
+  Deutschland</p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>Moreno Lennertz, Anschrift wie oben.</p>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href="mailto:hello@munichcalendar.com">hello@munichcalendar.com</a><br>
+  Oder direkt über dieses Formular:</p>
+  <form class="contato" id="contato" novalidate>
+    <label for="c-nome">Name</label>
+    <input id="c-nome" name="nome" autocomplete="name" maxlength="120" required>
+    <label for="c-email">E-Mail</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+    <label for="c-msg">Nachricht</label>
+    <textarea id="c-msg" name="mensagem" rows="4" maxlength="2000" required></textarea>
+    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn principal" type="submit">Senden</button>
+  </form>
+  <p id="contato-msg" role="status" aria-live="polite"></p>
+
+  <p class="nota" lang="en">This is the legal notice required by German law. It says who publishes Munich Calendar and how to reach us.</p>
+  <p class="nota" lang="pt-BR">Este é o aviso legal exigido pela lei alemã. Ele diz quem publica o Munich Calendar e como falar com a gente.</p>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><a href="/de/">Alle Termine ansehen</a> · <a href="/privacidade/" hreflang="pt-BR">Datenschutz (Portugiesisch)</a></p>
+  </div>
+</footer>
+
+<script>
+/* Usa o mesmo serviço do formulário de parceria: chega em hello@ com o assunto "Parceria: Kontakt (Impressum)" */
+(function () {
+  var form = document.getElementById("contato"), msg = document.getElementById("contato-msg"), botao = form.querySelector("button");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = form.nome.value.trim(), email = form.email.value.trim(), texto = form.mensagem.value.trim();
+    if (nome.length < 2) { msg.textContent = "Bitte gib deinen Namen ein."; form.nome.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Bitte gib eine gültige E-Mail-Adresse ein."; form.email.focus(); return; }
+    if (!texto) { msg.textContent = "Bitte schreib eine Nachricht."; form.mensagem.focus(); return; }
+    var d = new FormData();
+    d.append("action", "partner"); d.append("lang", "de"); d.append("empresa", "Kontakt (Impressum)");
+    d.append("nome", nome); d.append("email", email); d.append("mensagem", texto); d.append("site", form.site.value);
+    botao.disabled = true; msg.textContent = "";
+    fetch("https://agendamunique.agendamunique.workers.dev/", { method: "POST", body: d })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw 0; form.reset(); msg.textContent = "Danke! Deine Nachricht ist angekommen."; })
+      .catch(function () { msg.textContent = "Das hat nicht geklappt. Bitte schreib an hello@munichcalendar.com."; })
+      .then(function () { botao.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

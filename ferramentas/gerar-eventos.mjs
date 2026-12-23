@@ -357,7 +357,7 @@ ${vizinhos.join("\n")}
     <nav class="guias-links" aria-label="${tituloGuias(l)}">
       ${linksGuias(l)}
     </nav>
-    <p><a href="${T.inicio}">${T.verTudo}</a></p>
+    <p><a href="${T.inicio}">${T.verTudo}</a> · <a href="/impressum/">Impressum</a></p>
   </div>
 </footer>
 
