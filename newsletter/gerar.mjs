@@ -170,7 +170,7 @@ ${corpo}
 <tr><td style="padding:26px 6px 0;font:400 13px/1.5 ${BODY};color:${C.muted};text-align:center">
 ${esc(T.porque)}<br>
 <a href="${SITE}newsletter/${arquivo}" style="color:${C.muted}">${esc(T.navegador)}</a> · <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${C.muted}">${esc(T.sair)}</a><br>
-Munich Calendar · {{ENDERECO}}
+Munich Calendar · {{ENDERECO}} · <a href="${SITE}impressum/" style="color:${C.muted}">Impressum</a>
 </td></tr>
 </table></td></tr></table>
 </body></html>
