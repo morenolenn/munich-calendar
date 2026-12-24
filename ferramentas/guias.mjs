@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { IDIOMAS, ORDEM, tr, detalhesEm, hreflang } from "./idiomas.mjs";
 
-const FASCHING = ["entronizacao-dos-principes-do-fasching", "desfile-de-fasching-dos-damische-ritter", "munchen-narrisch", "tanz-der-marktweiber", "geldbeutelwaschen"];
+const FASCHING = ["entronizacao-dos-principes-do-fasching", "desfile-de-fasching-dos-damische-ritter", "unsinniger-donnerstag-no-viktualienmarkt", "munchen-narrisch", "tanz-der-marktweiber", "geldbeutelwaschen"];
 const ehFasching = (e) => FASCHING.includes(e.id) || /fasching/i.test(e.t);
 
 const link = (url, texto) => `<a href="${url}" target="_blank" rel="noopener">${texto}</a>`;
@@ -16,7 +16,7 @@ const M = "https://www.muenchen.de/veranstaltungen/";
 
 const GUIAS = [
   {
-    id: "fasching", slug: { en: "fasching", de: "fasching", pt: "fasching" }, filtro: ehFasching, conferido: "2026-12-17",
+    id: "fasching", slug: { en: "fasching", de: "fasching", pt: "fasching" }, filtro: ehFasching, conferido: "2026-12-24",
     en: {
       nome: "Fasching 2027", h1: "Fasching in Munich 2027",
       titulo: "Fasching in Munich 2027: parade, street carnival and dates",
@@ -24,9 +24,9 @@ const GUIAS = [
       intro: ["Fasching is Munich's carnival. In 2027 it is short: Shrove Tuesday (Faschingsdienstag) is on 9 February, and on Ash Wednesday, 10 February, it is over.", "The official parade comes early, on Sunday 31 January. The street carnival in the pedestrian zone is planned for 7 to 9 February. All the outdoor events below are free."],
       lista: "The free street events",
       secoes: [
-        ["Other dates to know", `<ul><li><strong>17 January:</strong> Pumuckl children's ball at the Hotel Bayerischer Hof, from 1pm. You need a ticket, sold through ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4 February:</strong> Unsinniger Donnerstag, the Thursday when pub carnival gets going. Whether there will be a party on the Viktualienmarkt that day is not decided yet.</li><li><strong>8 to 12 February:</strong> carnival school holidays in Bavaria.</li></ul>`],
+        ["Other dates to know", `<ul><li><strong>17 January:</strong> Pumuckl children's ball at the Hotel Bayerischer Hof, from 1pm. You need a ticket, sold through ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4 February:</strong> Unsinniger Donnerstag, the Thursday when pub carnival gets going. There is also a free party on the Viktualienmarkt that day, from 2pm to 7:30pm.</li><li><strong>8 to 12 February:</strong> carnival school holidays in Bavaria.</li></ul>`],
         ["With children", `<p>The enthronement on 5 January is a gentle start: a children's prince and princess are crowned alongside the adults, and it happens during the day. At the parade you can watch from the route through the old town, and costumes are welcome.</p><p>The Damische Ritter also hold a children's ball at the Löwenbräukeller, but the 2027 dates are not out yet.</p>`],
-        ["Before you go", `<p>For the parade, the route is new in 2027: it starts at Isartor, goes along Rosental and ends in Kaufingerstraße, with a stage on Marienplatz afterwards.</p><p>The Viktualienmarkt gets very full on Shrove Tuesday. Come by U-Bahn or S-Bahn to Marienplatz and leave the car at home.</p><p>The stage programme for München narrisch 2027 has not been published yet. We add it here when the city does.</p>`],
+        ["Before you go", `<p>For the parade, the route is new in 2027: it starts at Isartor, goes along Rosental and ends in Kaufingerstraße, with a stage on Marienplatz afterwards.</p><p>The Viktualienmarkt gets very full on Shrove Tuesday. Come by U-Bahn or S-Bahn to Marienplatz and leave the car at home.</p><p>München narrisch runs from 10:30am to 7pm on Sunday, 9am to 8pm on Monday and 9am to 7pm on Tuesday, with stage shows from 12pm each day. The exact times of each act have not been published yet.</p>`],
       ],
     },
     de: {
@@ -36,9 +36,9 @@ const GUIAS = [
       intro: ["Der Fasching 2027 ist kurz: Faschingsdienstag ist schon am 9. Februar, und am Aschermittwoch, 10. Februar, ist alles vorbei.", "Der offizielle Faschingszug zieht früh, am Sonntag, 31. Januar. Der Straßenfasching in der Fußgängerzone ist vom 7. bis 9. Februar geplant. Alle Termine im Freien hier auf der Liste sind kostenlos."],
       lista: "Die kostenlosen Termine auf der Straße",
       secoes: [
-        ["Weitere Termine", `<ul><li><strong>17. Januar:</strong> Pumuckl-Kinderball im Hotel Bayerischer Hof, ab 13 Uhr. Mit Ticket, erhältlich über die ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4. Februar:</strong> Unsinniger Donnerstag, da geht der Wirtshausfasching richtig los. Ob an dem Tag auch auf dem Viktualienmarkt gefeiert wird, steht noch nicht fest.</li><li><strong>8. bis 12. Februar:</strong> Faschingsferien in Bayern.</li></ul>`],
+        ["Weitere Termine", `<ul><li><strong>17. Januar:</strong> Pumuckl-Kinderball im Hotel Bayerischer Hof, ab 13 Uhr. Mit Ticket, erhältlich über die ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4. Februar:</strong> Unsinniger Donnerstag, da geht der Wirtshausfasching richtig los. An dem Tag wird auch auf dem Viktualienmarkt gefeiert, von 14 bis 19:30 Uhr und kostenlos.</li><li><strong>8. bis 12. Februar:</strong> Faschingsferien in Bayern.</li></ul>`],
         ["Mit Kindern", `<p>Die Inthronisation am 5. Januar ist ein entspannter Einstieg: Auch das Kinderprinzenpaar wird gekrönt, und alles findet tagsüber statt. Den Faschingszug könnt ihr entlang der Route durch die Altstadt anschauen, gern verkleidet.</p><p>Die Damischen Ritter veranstalten auch einen Kinderball im Löwenbräukeller, die Termine für 2027 stehen aber noch nicht fest.</p>`],
-        ["Gut zu wissen", `<p>Der Faschingszug hat 2027 eine neue Route: Er startet am Isartor, zieht über das Rosental und endet in der Kaufingerstraße. Danach gibt es ein Bühnenprogramm am Marienplatz.</p><p>Am Faschingsdienstag wird es auf dem Viktualienmarkt sehr voll. Fahr mit U- oder S-Bahn bis Marienplatz und lass das Auto stehen.</p><p>Das Bühnenprogramm für München narrisch 2027 ist noch nicht veröffentlicht. Sobald die Stadt es bekannt gibt, steht es hier.</p>`],
+        ["Gut zu wissen", `<p>Der Faschingszug hat 2027 eine neue Route: Er startet am Isartor, zieht über das Rosental und endet in der Kaufingerstraße. Danach gibt es ein Bühnenprogramm am Marienplatz.</p><p>Am Faschingsdienstag wird es auf dem Viktualienmarkt sehr voll. Fahr mit U- oder S-Bahn bis Marienplatz und lass das Auto stehen.</p><p>München narrisch läuft am Sonntag von 10:30 bis 19 Uhr, am Montag von 9 bis 20 Uhr und am Dienstag von 9 bis 19 Uhr, das Bühnenprogramm beginnt täglich um 12 Uhr. Die genauen Auftrittszeiten stehen noch nicht fest.</p>`],
       ],
     },
     pt: {
@@ -48,9 +48,9 @@ const GUIAS = [
       intro: ["Fasching é o Carnaval de Munique. Em 2027 ele é curto: a terça-feira de Carnaval (Faschingsdienstag) cai em 9 de fevereiro, e na Quarta-feira de Cinzas, dia 10, acabou.", "O desfile oficial vem cedo, no domingo, 31 de janeiro. O Carnaval de rua na zona de pedestres está previsto para 7 a 9 de fevereiro. Todos os eventos ao ar livre desta lista são gratuitos."],
       lista: "Os eventos de rua, todos gratuitos",
       secoes: [
-        ["Outras datas", `<ul><li><strong>17 de janeiro:</strong> baile infantil do Pumuckl no Hotel Bayerischer Hof, a partir das 13h. Precisa de ingresso, vendido pela ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4 de fevereiro:</strong> Unsinniger Donnerstag, a quinta em que o Carnaval dos bares começa para valer. Ainda não está decidido se haverá festa no Viktualienmarkt nesse dia.</li><li><strong>8 a 12 de fevereiro:</strong> férias escolares de Carnaval na Baviera.</li></ul>`],
+        ["Outras datas", `<ul><li><strong>17 de janeiro:</strong> baile infantil do Pumuckl no Hotel Bayerischer Hof, a partir das 13h. Precisa de ingresso, vendido pela ${link("https://www.narrhalla.de/", "Narrhalla")}.</li><li><strong>4 de fevereiro:</strong> Unsinniger Donnerstag, a quinta em que o Carnaval dos bares começa para valer. Nesse dia também há festa gratuita no Viktualienmarkt, das 14h às 19h30.</li><li><strong>8 a 12 de fevereiro:</strong> férias escolares de Carnaval na Baviera.</li></ul>`],
         ["Com crianças", `<p>A entronização, em 5 de janeiro, é um começo tranquilo: o casal de príncipes infantil também é coroado, e tudo acontece de dia. O desfile dá para ver ao longo do percurso pelo centro, e todo mundo pode ir fantasiado.</p><p>Os Damische Ritter também fazem um baile infantil no Löwenbräukeller, mas as datas de 2027 ainda não saíram.</p>`],
-        ["Antes de sair", `<p>O desfile tem percurso novo em 2027: sai do Isartor, passa pelo Rosental e termina na Kaufingerstraße, com palco depois na Marienplatz.</p><p>Na terça de Carnaval o Viktualienmarkt fica muito cheio. Vá de U-Bahn ou S-Bahn até a Marienplatz e deixe o carro em casa.</p><p>A programação dos palcos do München narrisch 2027 ainda não foi publicada. Quando a cidade divulgar, entra aqui.</p>`],
+        ["Antes de sair", `<p>O desfile tem percurso novo em 2027: sai do Isartor, passa pelo Rosental e termina na Kaufingerstraße, com palco depois na Marienplatz.</p><p>Na terça de Carnaval o Viktualienmarkt fica muito cheio. Vá de U-Bahn ou S-Bahn até a Marienplatz e deixe o carro em casa.</p><p>O München narrisch vai das 10h30 às 19h no domingo, das 9h às 20h na segunda e das 9h às 19h na terça, com shows nos palcos a partir das 12h. O horário de cada atração ainda não foi publicado.</p>`],
       ],
     },
     fontes: [["muenchen.de: Fasching", M + "fasching-in-muenchen"], ["muenchen.de: Faschingsumzug", M + "faschingsumzug-der-damischen-ritter-2027"], ["muenchen.de: München narrisch", M + "muenchen-narrisch-2027"], ["Narrhalla", "https://www.narrhalla.de/"]],

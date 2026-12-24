@@ -214,5 +214,25 @@
   "antik-flohmarkt-daglfing": {
     "en": "antik-flohmarkt-daglfing",
     "de": "antik-flohmarkt-daglfing"
+  },
+  "waldweihnacht-am-hartelholz": {
+    "en": "forest-christmas-at-hartelholz",
+    "de": "waldweihnacht-am-hartelholz"
+  },
+  "dreikonigsspiel-no-schlosspark-nymphenburg": {
+    "en": "three-kings-play-in-nymphenburg-palace-park",
+    "de": "dreikoenigsspiel-im-schlosspark-nymphenburg"
+  },
+  "waldweihnacht-no-englischer-garten": {
+    "en": "forest-christmas-in-the-englischer-garten",
+    "de": "waldweihnacht-im-englischen-garten"
+  },
+  "flohmarkt-im-werkhaus": {
+    "en": "werkhaus-flea-market",
+    "de": "flohmarkt-im-werkhaus"
+  },
+  "unsinniger-donnerstag-no-viktualienmarkt": {
+    "en": "unsinniger-donnerstag-at-the-viktualienmarkt",
+    "de": "unsinniger-donnerstag-am-viktualienmarkt"
   }
 }

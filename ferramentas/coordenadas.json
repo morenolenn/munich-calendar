@@ -329,5 +329,30 @@
     "lat": 48.1372378,
     "lon": 11.5761797,
     "achou": "Fischbrunnen, Marienplatz, Kreuzviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
+  },
+  "waldweihnacht-am-hartelholz": {
+    "lat": 48.2199131,
+    "lon": 11.5750169,
+    "achou": "Panzerwiese und Hartelholz, Feldmoching-Hasenbergl, München, Landkreis München, Bayern, Deutschland"
+  },
+  "dreikonigsspiel-no-schlosspark-nymphenburg": {
+    "lat": 48.1583251,
+    "lon": 11.5032919,
+    "achou": "Schloss Nymphenburg, Maria-Ward-Straße, Nymphenburg, Neuhausen-Nymphenburg, München, Bayern, 80638, Deutschland"
+  },
+  "waldweihnacht-no-englischer-garten": {
+    "lat": 48.1603191,
+    "lon": 11.5915227,
+    "achou": "Gunezrainerstraße, Alt-Schwabing, Schwabing, Schwabing-Freimann, München, Bayern, 80802, Deutschland"
+  },
+  "flohmarkt-im-werkhaus": {
+    "lat": 48.1536134,
+    "lon": 11.5355308,
+    "achou": "19, Leonrodstraße, Ebenau, Neuhausen-Nymphenburg, München, Bayern, 80634, Deutschland"
+  },
+  "unsinniger-donnerstag-no-viktualienmarkt": {
+    "lat": 48.1357567,
+    "lon": 11.5769539,
+    "achou": "Viktualienmarkt, Graggenauerviertel, Altstadt-Lehel, München, Bayern, 80331, Deutschland"
   }
 }
